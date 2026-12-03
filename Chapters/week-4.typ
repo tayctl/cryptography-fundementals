@@ -90,19 +90,19 @@ Only way to tell a random function from a random permutation: find a *collision*
 *Note:* without the length check, attacker just picks $|m_L| != |m_R|$. Real-or-random version:
 
 #libs(
-  lib("cpa\$-real", sup: $Sigma$)[$k <- Sigma".""KeyGen"()$ \ $"CTXT"(m in Sigma"."M)$: \ #ind return $Sigma".""Enc"(k, m)$],
+  lib("cpa$-real", sup: $Sigma$)[$k <- Sigma".""KeyGen"()$ \ $"CTXT"(m in Sigma"."M)$: \ #ind return $Sigma".""Enc"(k, m)$],
   $approx$,
-  lib("cpa\$-rand", sup: $Sigma$)[$"CTXT"(m in Sigma"."M)$: \ #ind $c <- Sigma"."C(|m|)$ \ #ind return $c$],
+  lib("cpa$-rand", sup: $Sigma$)[$"CTXT"(m in Sigma"."M)$: \ #ind $c <- Sigma"."C(|m|)$ \ #ind return $c$],
 )
 
 #note[*Note:* length leaks. In encrypted voice calls, packet lengths can give away words, language and speaker, hence padding. Crypto tells you in which setting it is secure; you have to check you're in it.]
 
 == CTR is CPA\$-Secure (Proof Sketch)
 
-+ $L_"cpa\$-real"$ $equiv$ a version that records all counter values used in a set $R$.
++ $L_"cpa$-real"$ $equiv$ a version that records all counter values used in a set $R$.
 + $approx$ sample $r$ avoiding $"Extend"(R, ell)$, so no counter ever repeats (via $L_"samp-L" approx L_"samp-R"$, i.e. "sample uniformly" vs "sample from ${0,1}^B without R$").
 + $approx$ by PRP–PRF switching plus the PRF definition, replace every $F_k (r+i)$ with a fresh random $t_i$.
-+ $equiv$ $t_i xor m_i$ is just a random block (OTP) $equiv L_"cpa\$-rand"$.
++ $equiv$ $t_i xor m_i$ is just a random block (OTP) $equiv L_"cpa$-rand"$.
 
 == Malleability $->$ CCA
 
