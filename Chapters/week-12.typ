@@ -12,9 +12,9 @@
   [Operations], [logic gates], [quantum gates (unitary matrices)],
 ))
 
-Hardware approaches include superconducting circuits, photons, cold atoms, trapped ions and (possibly) topological qubits. Applications include chemistry simulation, maybe optimisation, and *breaking crypto*.
+Hardware: superconducting circuits, photons, cold atoms, trapped ions, (maybe) topological qubits. Applications: chemistry simulation, maybe optimisation, and *breaking crypto*.
 
-== What breaks?
+== What Breaks?
 
 #align(center, table(
   columns: 2,
@@ -27,17 +27,17 @@ Hardware approaches include superconducting circuits, photons, cold atoms, trapp
   [Elliptic-curve DH (ECDLP)], [code-based, hash-based schemes],
 ))
 
-That covers essentially all public-key crypto in wide use until recently, behind every new TLS connection and anything publicly verifiable.
+So basically all public-key crypto in wide use until recently, i.e. every new TLS connection and anything publicly verifiable.
 
 #attack("Shor's algorithm")[Factoring $N = p q$:
-  + Pick a random $1 < a < N$. If $gcd(a, N) != 1$, you've found a factor.
+  + Pick random $1 < a < N$. If $gcd(a, N) != 1$, found a factor.
   + Find the *period* $r$ of $f(x) = a^x mod N$, i.e. $f(x + r) = f(x)$.
   + If $r$ is even and $a^(r slash 2) != plus.minus 1 mod N$, output $gcd(a^(r slash 2) - 1, N)$.
 
-  Only step 2 is hard classically. The *quantum Fourier transform* samples the period in time $O(log ell)$ rather than $O(ell)$. A similar idea solves discrete logarithms.
+  Only step 2 is hard classically. *Quantum Fourier transform* samples the period in $O(log ell)$ instead of $O(ell)$. Same idea solves discrete logs.
 ]
 
-== When should we worry?
+== When Should We Worry?
 
 #align(center, cetz.canvas(length: 1cm, {
   import cetz.draw: *
@@ -56,8 +56,8 @@ That covers essentially all public-key crypto in wide use until recently, behind
 
 #theorem("Mosca")[If $x + y > z$, worry. If $x > z$ or $y > z$, you're in big trouble.]
 
-$y$: migrations are slow (think WEP $->$ WPA). $x$ depends on the data (GDPR data, maybe a lifetime). $z$ is hard to say.
+$y$: migrations are slow (e.g. WEP $->$ WPA). $x$ depends on the data (GDPR data, maybe a lifetime). $z$: hard to say.
 
-#attack("store now, decrypt later")[Record encrypted traffic today and decrypt it once a quantum computer exists. Confidentiality is already at risk.]
+#attack("store now, decrypt later")[Record encrypted traffic now, decrypt it once a quantum computer exists. So confidentiality is already at risk.]
 
-*Are we prepared?* NIST has standardised post-quantum schemes, with more coming (FIPS 206 / FN-DSA and the code-based KEM HQC). A growing share of web traffic already uses post-quantum key exchange, and Signal has post-quantum confidentiality.
+*Are we prepared?* NIST has standardised post-quantum schemes, more coming (FIPS 206 / FN-DSA, code-based KEM HQC). Growing share of web traffic already uses post-quantum key exchange, and Signal has post-quantum confidentiality.

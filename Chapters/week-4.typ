@@ -2,9 +2,9 @@
 
 = Week 4: Switching Lemma and Modes of Operation
 
-== Birthday bound
+== Birthday Bound
 
-A random function and a random permutation can only be told apart by finding a *collision*, $"Lookup"(x) = "Lookup"(x')$ with $x != x'$.
+Only way to tell a random function from a random permutation: find a *collision*, $"Lookup"(x) = "Lookup"(x')$ with $x != x'$.
 
 #lemma("Birthday bound")[
   For $q$ samples from a set of size $N$:
@@ -16,7 +16,7 @@ A random function and a random permutation can only be told apart by finding a *
   If $P$ is a PRP and $F$ a PRF with $"in" = "out" = lambda$, then $L^F_"prf-real" approx L^P_"prp-real"$. In proofs we can treat a block cipher as a PRF.
 ]
 
-== Modes of operation
+== Modes of Operation
 
 #grid(
   columns: (1fr, 1fr, 1fr),
@@ -77,9 +77,9 @@ A random function and a random permutation can only be told apart by finding a *
   [Pitfall], [leaks patterns], [predictable IV (BEAST)], [reused $r$ is fatal],
 ))
 
-#attack("ECB pattern leakage")[Equal plaintext blocks give equal ciphertext blocks, so the structure of the plaintext (e.g. an image) shows through. Never use ECB.]
+#attack("ECB pattern leakage")[Equal plaintext blocks give equal ciphertext blocks, so structure (e.g. of an image) shows through. Never use ECB.]
 
-== CPA security for variable-length messages
+== CPA Security for Variable-Length Messages
 
 #libs(
   lib("cpa-L", sup: $Sigma$)[$k <- Sigma".""KeyGen"()$ \ $"CTXT"(m_L, m_R in Sigma"."M)$: \ #ind if $|m_L| != |m_R|$ return $bot$ \ #ind return $Sigma".""Enc"(k, m_L)$],
@@ -87,7 +87,7 @@ A random function and a random permutation can only be told apart by finding a *
   lib("cpa-R", sup: $Sigma$)[$k <- Sigma".""KeyGen"()$ \ $"CTXT"(m_L, m_R in Sigma"."M)$: \ #ind if $|m_L| != |m_R|$ return $bot$ \ #ind return $Sigma".""Enc"(k, m_R)$],
 )
 
-Without the length check, the attacker just picks $|m_L| != |m_R|$. The real-or-random version:
+*Note:* without the length check, attacker just picks $|m_L| != |m_R|$. Real-or-random version:
 
 #libs(
   lib("cpa\$-real", sup: $Sigma$)[$k <- Sigma".""KeyGen"()$ \ $"CTXT"(m in Sigma"."M)$: \ #ind return $Sigma".""Enc"(k, m)$],
@@ -95,9 +95,9 @@ Without the length check, the attacker just picks $|m_L| != |m_R|$. The real-or-
   lib("cpa\$-rand", sup: $Sigma$)[$"CTXT"(m in Sigma"."M)$: \ #ind $c <- Sigma"."C(|m|)$ \ #ind return $c$],
 )
 
-#note[*Length leaks.* In encrypted voice calls, packet lengths can reveal words, language and speaker. Padding helps. Crypto tells you the setting in which it is secure, and you must check that you're in it.]
+#note[*Note:* length leaks. In encrypted voice calls, packet lengths can give away words, language and speaker, hence padding. Crypto tells you in which setting it is secure; you have to check you're in it.]
 
-== CTR is CPA\$-secure (hybrid sketch)
+== CTR is CPA\$-Secure (Proof Sketch)
 
 + $L_"cpa\$-real"$ $equiv$ a version that records all counter values used in a set $R$.
 + $approx$ sample $r$ avoiding $"Extend"(R, ell)$, so no counter ever repeats (via $L_"samp-L" approx L_"samp-R"$, i.e. "sample uniformly" vs "sample from ${0,1}^B without R$").
@@ -106,7 +106,7 @@ Without the length check, the attacker just picks $|m_L| != |m_R|$. The real-or-
 
 == Malleability $->$ CCA
 
-#attack("bit flipping")[In CTR mode, $c_1 xor Delta$ decrypts to $m_1 xor Delta$, so "Transfer 100 DKK to Espresso House" can become a very different transfer. CPA security says nothing about active attackers.]
+#attack("bit flipping")[In CTR, $c_1 xor Delta$ decrypts to $m_1 xor Delta$. So "Transfer 100 DKK to Espresso House" can become something very different. CPA security says nothing about active attackers.]
 
 #libs(
   lib("cca-L", sup: $Sigma$)[$k <- Sigma".""KeyGen"(), S := emptyset$ \ $"CTXT"(m_L, m_R)$: \ #ind if $|m_L| != |m_R|$ return $bot$ \ #ind $c <- Sigma".""Enc"(k, m_L)$ \ #ind $S := S union {c}$; return $c$ \ $"Decrypt"(c in Sigma"."C)$: \ #ind if $c in S$ return $bot$ \ #ind return $Sigma".""Dec"(k, c)$],

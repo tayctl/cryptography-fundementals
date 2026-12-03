@@ -2,7 +2,7 @@
 
 = Week 1: Introduction and the Security Mindset
 
-== The landscape
+== Overview
 
 #align(center, table(
   columns: 3,
@@ -14,17 +14,17 @@
   [*Public-key* ($p k, s k$)], [PKE: encrypt with $p k$], [Signatures: sign with $s k$],
 ))
 
-Beyond these: key agreement, secure computation, zero-knowledge proofs, privacy-enhancing tech (e-voting, anonymous credentials) and quantum cryptography.
+Also: key agreement, secure computation, zero-knowledge proofs, privacy-enhancing tech (e-voting, anonymous credentials) and quantum crypto.
 
-== Professional paranoia
+== Professional Paranoia
 
-Assume an adversary exists, is rational, knows the state of the art, can intercept and alter messages, and knows all your algorithms. "Nobody knows our algorithm" or "we couldn't break it ourselves" are *not* security arguments.
+Assume the worst: there is an adversary, it is rational, knows the state of the art, can intercept and alter messages, and knows all your algorithms. "Nobody knows our algorithm" or "we couldn't break it" are *not* security arguments.
 
 #definition("Kerckhoffs' principle")[
-  A system must be secure even if the attacker knows everything about it except the key. So security relies only on the secrecy of the key, and on how the key is chosen.
+  System must be secure even if attacker knows everything except the key. Security only relies on the secrecy of the key (and how it is chosen).
 ]
 
-== Historical ciphers
+== Historical Ciphers
 
 #align(center, table(
   columns: 4,
@@ -38,11 +38,11 @@ Assume an adversary exists, is rational, knows the state of the art, can interce
   [One-time pad], [$c_i = m_i + k_i$], [$26^(|m|)$], [secure (if key used once)],
 ))
 
-== Security games
+== Security Games
 
-A *symmetric-key encryption scheme* is $("KeyGen", "Enc", "Dec")$ with key space $K$, message space $M$, ciphertext space $C$. KeyGen is randomised, Enc may be, and Dec is deterministic.
+*Symmetric-key encryption (SKE):* algorithms $("KeyGen", "Enc", "Dec")$ with key space $K$, message space $M$, ciphertext space $C$. KeyGen is randomised, Enc can be, Dec is deterministic.
 
-The attacker interacts with one of two worlds and must decide which one it's in. Distinguishing is a *weak* goal for the attacker: recovering the key or message would certainly let it distinguish, so ruling out distinguishing rules those out too.
+*Idea:* attacker talks to one of two worlds and has to guess which. Distinguishing is a *weak* goal: recovering the key or message would let you distinguish, so ruling out distinguishing rules those out too.
 
 #libs(
   lib("real")[$"Encrypt"(m in M)$: \ #ind $k <- "KeyGen"()$ \ #ind $c <- "Enc"(k, m)$ \ #ind return $c$],
@@ -59,12 +59,12 @@ The attacker interacts with one of two worlds and must decide which one it's in.
   [win if $b' = b$], recv($b'$), [],
 )
 
-*IND-CCA game*: the same, but the adversary may also ask for $"Dec"(k, c)$ on any $c != c^(ast.basic)$ (the challenge ciphertext).
+*IND-CCA game:* same, but adversary can also ask for $"Dec"(k, c)$ on any $c != c^(ast.basic)$ (the challenge ciphertext).
 
-#note[In IND, ciphertexts don't have to look random, only to hide _which_ message was encrypted.]
+#note[*Note:* in IND, ciphertexts don't need to look random, they just can't reveal _which_ message was encrypted.]
 
-== Why these definitions are realistic
+== Are These Definitions Realistic?
 
-*Chosen/known plaintext*: protocol messages (HTTP) have fixed structure. ENIGMA operators encrypted public weather reports. At the Battle of Midway the US tricked Japan into encrypting a chosen message.
+*Chosen/known plaintext:* protocol messages (HTTP) have fixed structure, ENIGMA encrypted public weather reports, and at Midway the US tricked Japan into encrypting a chosen message.
 
-#attack("chosen ciphertext (iMessage)")[Flip bits in a ciphertext and replay it. If the plaintext bits flip predictably and the receiver reports "malformed message", the attacker learns about the plaintext.]
+#attack("chosen ciphertext (iMessage)")[Flip bits in a ciphertext and replay it. If plaintext bits flip predictably and receiver complains "malformed message", attacker learns about the plaintext.]

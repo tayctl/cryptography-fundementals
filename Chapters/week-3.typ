@@ -14,7 +14,7 @@
 
 == AES
 
-The 16-byte state is a $4 times 4$ byte matrix. AES-128 uses 10 rounds, with round keys $k_0, dots, k_10$ from *key expansion*. The state starts as $m xor k_0$, and then each round is:
+State is 16 bytes, written as a $4 times 4$ byte matrix. AES-128 does 10 rounds with round keys $k_0, dots, k_10$ from *key expansion*. Start with $m xor k_0$, then each round is:
 
 #dg(
   spacing: (8mm, 6mm),
@@ -33,15 +33,15 @@ The 16-byte state is a $4 times 4$ byte matrix. AES-128 uses 10 rounds, with rou
   edge((4, 0), (5, 0), "->"),
 )
 
-- *SubBytes*: S-box, byte-wise inversion in $bb(F)_(2^8)$ (with $0 |-> 0$). It is the *only non-linear step*.
-- *ShiftRows / MixColumns*: rotate each row, then multiply each column by an invertible matrix. These are linear. MixColumns is skipped in round 10.
+- *SubBytes:* S-box, byte-wise inversion in $bb(F)_(2^8)$ (with $0 |-> 0$). *Only non-linear step.*
+- *ShiftRows / MixColumns:* rotate each row, multiply each column by an invertible matrix. Both linear. MixColumns skipped in round 10.
 - Every step is invertible, which is why AES is a permutation.
 
-#note[Exercise idea: remove any one step and AES breaks. Without SubBytes, for example, the whole cipher is linear and can be solved with linear algebra.]
+#note[*Exercise:* remove any one step and AES breaks. E.g. without SubBytes the whole cipher is linear, so just solve it with linear algebra.]
 
-== Feistel networks: PRF $->$ PRP
+== Feistel Networks: PRF $->$ PRP
 
-The naive attempt $F'(k, m) = F(k, m) xor m$ isn't necessarily invertible. Instead, split the input into halves $(x, y)$ and use the round $F^(ast.basic)(k, x, y) = (y, x xor F(k, y))$:
+Naive idea $F'(k, m) = F(k, m) xor m$ isn't necessarily invertible. Instead split input into halves $(x, y)$ and use round $F^(ast.basic)(k, x, y) = (y, x xor F(k, y))$:
 
 #dg(
   spacing: (14mm, 8mm),
@@ -58,12 +58,12 @@ The naive attempt $F'(k, m) = F(k, m) xor m$ isn't necessarily invertible. Inste
   edge((2, 1), (2, 2), (0, 2.4), (0, 3), "->"),
 )
 
-*Inverting*: given $(x', y')$, compute $(y' xor F(k, x'), x') = (x, y)$. This works even if $F$ itself is not invertible.
+*Inverting:* given $(x', y')$, compute $(y' xor F(k, x'), x') = (x, y)$. Works even if $F$ isn't invertible.
 
 #theorem("Luby–Rackoff")[
   If $F : {0,1}^lambda times {0,1}^lambda -> {0,1}^lambda$ is a secure PRF, then 3 Feistel rounds with independent keys give a secure PRP.
 ]
 
-DES is a 16-round Feistel network, with more rounds because its round function isn't a perfect PRF.
+*Example:* DES is a 16-round Feistel network. More rounds since its round function isn't a perfect PRF.
 
-#attack("brute force on DES")[A 56-bit key can be exhaustively searched today. DES survives only as 3DES in legacy systems.]
+#attack("brute force on DES")[56-bit key is small enough to search exhaustively. DES only survives as 3DES in legacy systems. When in doubt, use AES.]

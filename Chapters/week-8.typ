@@ -2,9 +2,9 @@
 
 = Week 8: Discrete Logs, Diffie–Hellman and ElGamal
 
-== Discrete logarithms
+== Discrete Logarithms
 
-Given $g$ and $h = g^a mod p$, find $a$. Example with $p = 17$ and $g = 3$:
+Given $g$ and $h = g^a mod p$, find $a$. *Example* ($p = 17$, $g = 3$):
 
 #align(center, table(
   columns: 10,
@@ -20,13 +20,13 @@ Given $g$ and $h = g^a mod p$, find $a$. Example with $p = 17$ and $g = 3$:
   lib("dlog-ideal")[$g <- ZZ_p^(ast.basic)$, $h <- chevron.l g chevron.r$ \ $"GetParam"()$: return $g, h$ \ $"Test"(a)$: \ #ind return false],
 )
 
-*Hard only if* $p$ is large ($log_2 p approx 15000$ until 2030) *and* $p - 1$ has a large prime factor.
+*Only hard if* $p$ is large ($log_2 p approx 15000$ until 2030) *and* $p - 1$ has a large prime factor.
 
-#attack("small exponents")[If $a$ is drawn from a small range it can be brute-forced. This has caused real certificate compromises.]
+#attack("small exponents")[If $a$ comes from a small range, just brute force it. Has caused real certificate compromises.]
 
-== Diffie–Hellman key exchange
+== Diffie–Hellman Key Exchange
 
-Public parameters: primes $p, q$ with $q | p - 1$, and $g in ZZ_p^(ast.basic)$ of order $q$.
+Public: primes $p, q$ with $q | p - 1$, and $g in ZZ_p^(ast.basic)$ of order $q$.
 
 #protocol(
   "Alice", "Bob",
@@ -35,9 +35,9 @@ Public parameters: primes $p, q$ with $q | p - 1$, and $g in ZZ_p^(ast.basic)$ o
   [$k = B^a = g^(a b)$], [], [$k = A^b = g^(a b)$],
 )
 
-The two messages can be sent in either order, or simultaneously. Example: $p = 23, g = 5, a = 4, b = 7$ gives $A = 4, B = 17$ and $k = 17^4 = 4^7 = 8$.
+Messages can be sent in any order (or at the same time). *Example:* $p = 23, g = 5, a = 4, b = 7$ gives $A = 4, B = 17$, $k = 17^4 = 4^7 = 8$.
 
-== DH assumptions
+== DH Assumptions
 
 #libs(
   lib("ddh-real")[$a, b <- ZZ_q$ \ $"GetInstance"()$: \ #ind return $g, g^a, g^b, g^(a b)$],
@@ -51,15 +51,15 @@ The two messages can be sent in either order, or simultaneously. Example: $p = 2
   lib("cdh-ideal")[$a, b <- ZZ_q$ \ $"GetInstance"()$: return $g, g^a, g^b$ \ $"Test"(h)$: \ #ind return false],
 )
 
-Passive security of DH is exactly DDH. The assumptions are related by:
+Passive security of DH is exactly DDH. Relation:
 $ "DDH hard" => "CDH hard" => "DLOG hard" $
-Proof by contrapositive reductions:
-- *DLOG solver $->$ CDH*: get $a$ from $A$, then output $B^a = g^(a b)$.
-- *CDH solver $->$ DDH*: compute $g^(a b)$ and compare it with the fourth element.
+Proof by reduction (contrapositive):
+- *DLOG solver $->$ CDH:* get $a$ from $A$, output $B^a = g^(a b)$.
+- *CDH solver $->$ DDH:* compute $g^(a b)$, compare with the fourth element.
 
-== Public-key encryption
+== Public-Key Encryption
 
-$"KeyGen"() -> (p k, s k)$, $"Enc"(p k, m)$, $"Dec"(s k, c)$. Crucially, *the adversary can encrypt by itself*.
+$"KeyGen"() -> (p k, s k)$, $"Enc"(p k, m)$, $"Dec"(s k, c)$. *Note:* the adversary can encrypt by itself.
 
 #libs(
   lib("cpa-L", sup: $Sigma$)[$(p k, s k) <- Sigma".""KeyGen"()$ \ $"Getkey"()$: return $p k$ \ $"CTXT"(m_L, m_R)$: \ #ind return $Sigma".""Enc"(p k, m_L)$],
@@ -74,4 +74,4 @@ $"KeyGen"() -> (p k, s k)$, $"Enc"(p k, m)$, $"Dec"(s k, c)$. Crucially, *the ad
   *Dec*$(a, (c_0, c_1))$: $h = c_1 dot c_0^(-a)$; output 0 if $h = 1$, else 1.
 ]
 
-#note[*Group refresher.* Lagrange: the order of $g in ZZ_p^(ast.basic)$ divides $p - 1$. For a safe prime $p = 2q + 1$, any $g in.not {1, p-1}$ with $g^q != 1$ is a generator.]
+#note[*Group refresher:* Lagrange says the order of $g in ZZ_p^(ast.basic)$ divides $p - 1$. For a safe prime $p = 2q + 1$, any $g in.not {1, p-1}$ with $g^q != 1$ is a generator.]

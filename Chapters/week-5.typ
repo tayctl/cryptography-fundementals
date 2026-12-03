@@ -2,7 +2,7 @@
 
 = Week 5: Message Authentication Codes
 
-*Problem*: CPA-secure encryption is malleable, since $c = "Enc"(k, m)$ can be turned into a valid $c'$ for a related $m'$. *Idea*: make any change detectable.
+*Problem:* CPA-secure encryption is malleable, $c = "Enc"(k, m)$ can be turned into a valid $c'$ for a related $m'$. *Idea:* make any change detectable.
 
 #dg(
   spacing: (16mm, 6mm),
@@ -19,7 +19,7 @@
   edge((3, 0), (4, 0), "->"),
 )
 
-A MAC scheme is $"KeyGen"()$ and $"MAC"(k, m) -> t$. To verify, recompute the tag and compare, so there is no "un-MAC". MACs give *integrity*, not *confidentiality*, and still need a shared key.
+*MAC scheme:* $"KeyGen"()$ and $"MAC"(k, m) -> t$. Verify by recomputing the tag and comparing (so no "un-MAC"). Gives *integrity*, not *confidentiality*. Still needs a shared key.
 
 #definition("MAC security")[
   #libs(
@@ -29,7 +29,7 @@ A MAC scheme is $"KeyGen"()$ and $"MAC"(k, m) -> t$. To verify, recompute the ta
   )
 ]
 
-The only way to distinguish the two is a *forgery*: a valid tag on a new $(m, t)$. The intuition comes from guessing a random value:
+Only way to distinguish is a *forgery*: valid tag on a new $(m, t)$. Intuition is guessing a random value:
 
 #libs(
   lib("left")[$r <- {0,1}^lambda$ \ $"Guess"(g)$: return $g == r$],
@@ -37,19 +37,19 @@ The only way to distinguish the two is a *forgery*: a valid tag on a new $(m, t)
   lib("right")[$"Guess"(g)$: return false],
 )
 
-*Uses*: tamper-proof HTTP cookies (`LOGIN: Bob` with $t = "MAC"(k, "Bob")$ can't be changed to Charlie) and 2FA codes $t = "MAC"(k, "date" || "time")$.
+*Uses:* tamper-proof HTTP cookies (can't change `LOGIN: Bob` with $t = "MAC"(k, "Bob")$ to Charlie), 2FA codes $t = "MAC"(k, "date" || "time")$.
 
 == MACs from PRFs
 
 #theorem[If $F$ is a secure PRF with $"out" = lambda$, then $"MAC"(k, m) = F(k, m)$ is a secure MAC.]
 
-The converse fails: $F(k, m) || 0 dots 0$ and $F(k, m) || m$ are secure MACs but not PRFs. A MAC only needs to be *unpredictable*, which is weaker than random.
+*Note:* converse is false. $F(k, m) || 0 dots 0$ and $F(k, m) || m$ are secure MACs but not PRFs. A MAC only has to be *unpredictable*, which is weaker than random.
 
-== Longer messages
+== Longer Messages
 
 #attack("ECB-MAC")[Tag each block separately, $(t_1, t_2)$. Then $(t_2, t_1)$ is a valid tag for $(m_2, m_1)$.]
 
-*CBC-MAC*: like CBC encryption with $"IV" = 0$, output only the last block.
+*CBC-MAC:* like CBC encryption with $"IV" = 0$, only output the last block.
 
 #dg(
   spacing: (10mm, 6mm),
@@ -67,11 +67,11 @@ The converse fails: $F(k, m) || 0 dots 0$ and $F(k, m) || m$ are secure MACs but
 
 #theorem[If $F$ is a PRF with $"in" = "out" = lambda$, CBC-MAC is secure for $M = {0,1}^(lambda ell)$ with $ell$ *fixed*.]
 
-#attack("CBC-MAC length extension")[If the length can vary, tags on short messages can be extended into a forgery on a longer one. *ECBC-MAC* fixes this by encrypting the final value again under a second key.]
+#attack("CBC-MAC length extension")[If length can vary, tags on short messages can be extended into a forgery on a longer one. *Fix:* ECBC-MAC encrypts the final value again with a second key.]
 
 == Encrypt-then-MAC $=>$ CCA security
 
-CCA is realistic: servers decrypt attacker-supplied data and reveal whether it parsed (the iMessage attack). See the $L_"cca-L"$ and $L_"cca-R"$ libraries in Week 4.
+CCA is realistic: servers decrypt attacker-supplied data and say whether it parsed (iMessage attack). Libraries $L_"cca-L"$, $L_"cca-R"$ as in Week 4.
 
 #dg(
   spacing: (14mm, 6mm),
@@ -89,4 +89,4 @@ CCA is realistic: servers decrypt attacker-supplied data and reveal whether it p
 
 #theorem[If $E$ is IND-CPA and $M$ is an unforgeable MAC with $E.C subset.eq M.M$, then Encrypt-then-MAC is IND-CCA. *Dec* checks $M."MAC"(k_m, c) = t$ first and aborts otherwise.]
 
-#note[*Why not MAC the plaintext?* A MAC only has to be unpredictable, not private, so $"MAC"(k_m, m)$ may leak information about $m$.]
+#note[*Note:* why not MAC the plaintext? A MAC only has to be unpredictable, not private, so $"MAC"(k_m, m)$ can leak info about $m$.]

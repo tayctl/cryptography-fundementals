@@ -2,7 +2,7 @@
 
 = Week 10: Diffie–Hellman in General Groups and X3DH
 
-== Active attacks on DH
+== Active Attacks on DH
 
 #attack("man-in-the-middle")[
   #align(center, table(
@@ -15,20 +15,20 @@
     [], recv($g^s$), [], recv($g^b$), [],
     [$k_1 = g^(a s)$], [], [knows $k_1, k_2$], [], [$k_2 = g^(r b)$],
   ))
-  Eve decrypts with one key and re-encrypts with the other. Passive security (indistinguishable keys given the transcript) says nothing about this. It needs *authentication*.
+  Eve decrypts with one key, re-encrypts with the other. Passive security (indistinguishable keys given the transcript) says nothing about this, need *authentication*.
 ]
 
-== Generalising to groups
+== Generalising to Groups
 
 #definition("Group")[
   $(G, dot)$ with an associative operation, a neutral element $e$ and inverses. Examples: $(ZZ_n, +)$ and $(ZZ_p^(ast.basic), times)$.
 ]
 
-DH, DLOG, CDH and DDH work in *any* cyclic group of prime order $q$ in which DLOG is hard: pick $a, b <- ZZ_q$ and use $A = g^a$, $B = g^b$, $k = g^(a b)$. The libraries are as in Week 8, with $ZZ_p^(ast.basic)$ replaced by $G$.
+DH, DLOG, CDH and DDH work in *any* cyclic group of prime order $q$ where DLOG is hard: $a, b <- ZZ_q$, $A = g^a$, $B = g^b$, $k = g^(a b)$. Libraries as in Week 8 with $ZZ_p^(ast.basic)$ replaced by $G$.
 
-#note[In $ZZ_p^(ast.basic)$ elements need thousands of bits. *Elliptic curves* (NIST curves, Curve25519) give 128-bit security with elements of only $approx 256$ bits.]
+#note[*Note:* in $ZZ_p^(ast.basic)$ elements need thousands of bits. *Elliptic curves* (NIST curves, Curve25519) give 128-bit security with elements of only $approx 256$ bits.]
 
-== Elliptic curves
+== Elliptic Curves
 
 #grid(
   columns: (1fr, 1.3fr),
@@ -50,21 +50,21 @@ DH, DLOG, CDH and DDH work in *any* cyclic group of prime order $q$ in which DLO
     }
   }),
   [
-    $E : Y^2 = X^3 + a X + b mod p$ (with $p != 2, 3$), plus a *point at infinity* $cal(O)$ as the identity.
+    $E : Y^2 = X^3 + a X + b mod p$ ($p != 2, 3$), plus a *point at infinity* $cal(O)$ as identity.
 
-    *Adding $P_1 + P_2$*: draw the line through them, with slope $lambda = (y_2 - y_1) slash (x_2 - x_1)$. It meets $E$ in a third point. *Reflect* that point:
+    *Adding $P_1 + P_2$:* draw line through them, slope $lambda = (y_2 - y_1) slash (x_2 - x_1)$. It hits $E$ in a third point, then *reflect* it:
     $ x_3 = lambda^2 - x_1 - x_2, quad y_3 = lambda(x_1 - x_3) - y_1 $
-    To double a point ($P + P$), use the tangent slope instead.
+    *Doubling* ($P + P$): use the tangent slope instead.
 
-    Picture: $Y^2 = X^3 - X + 1$ over $RR$.
+    *Example:* $Y^2 = X^3 - X + 1$ over $RR$.
   ],
 )
 
-*Scalar multiplication*: $m P = P + dots + P$ ($m$ times). *ECDLP*: given $E(bb(F)_p)$, $P$ and $m P$, it is hard to find $m$.
+*Scalar multiplication:* $m P = P + dots + P$ ($m$ times). *ECDLP:* given $E(bb(F)_p)$, $P$, $m P$, hard to find $m$.
 
-== Key exchange for messaging: X3DH
+== Key Exchange for Messaging: X3DH
 
-A server relays messages and the recipient may be offline.
+Server relays messages, recipient might be offline.
 #align(center, table(
   columns: 2,
   stroke: 0.5pt + nord4,
@@ -74,9 +74,9 @@ A server relays messages and the recipient may be offline.
   [*Nice to have*], [*forward security* (past messages are safe after a key leak), \ *post-compromise security* (future messages are safe again once the attacker loses access)],
 ))
 
-*Idea*: authentication needs long-term keys and FS/PCS need short-term keys, so combine several DH runs, $k = H(k_1 || k_2 || dots)$. Leaking one $k_i$ doesn't reveal $k$.
+*Idea:* authentication needs long-term keys, FS/PCS need short-term keys. So combine several DH runs, $k = H(k_1 || k_2 || dots)$. Leaking one $k_i$ doesn't reveal $k$.
 
-Keys stored on the server: *identity* key $I K$ (once per user), *medium-term* key $M K$ (replaced periodically) and *one-time* keys $E K$ (uploaded in batches).
+Keys on server: *identity* key $I K$ (once per user), *medium-term* key $M K$ (replaced periodically), *one-time* keys $E K$ (uploaded in batches).
 
 #dg(
   spacing: (40mm, 7mm),
@@ -88,6 +88,6 @@ Keys stored on the server: *identity* key $I K$ (once per user), *medium-term* k
   edge((0, 1.5), (1, 2), $k_4$, label-pos: 0.6, label-side: right, "--"),
 )
 
-$k_1 = "DH"(I K_A, M K_B)$ authenticates Alice, $k_2 = "DH"(E K_A, I K_B)$ authenticates Bob, $k_3$ (and $k_4$ if a one-time key is available) gives FS and PCS. Then $k = H(k_1 || k_2 || k_3 (|| k_4))$.
+$k_1 = "DH"(I K_A, M K_B)$ authenticates Alice, $k_2 = "DH"(E K_A, I K_B)$ authenticates Bob, $k_3$ (and $k_4$ if there's a one-time key) gives FS and PCS. Then $k = H(k_1 || k_2 || k_3 (|| k_4))$.
 
-#attack("malicious server")[The server could hand Bob its own key instead of $I K_A$. Without a CA, Signal and WhatsApp show a *safety number* that users can compare out of band.]
+#attack("malicious server")[Server can give Bob its own key instead of $I K_A$. No CA, so Signal and WhatsApp show a *safety number* users can compare manually.]
