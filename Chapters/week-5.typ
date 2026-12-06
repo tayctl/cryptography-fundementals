@@ -19,7 +19,7 @@
   edge((3, 0), (4, 0), "->"),
 )
 
-*MAC scheme:* $"KeyGen"()$ and $"MAC"(k, m) -> t$. Verify by recomputing the tag and comparing (so no "un-MAC"). Gives *integrity*, not *confidentiality*. Still needs a shared key.
+#idx("MAC (message authentication code)")#idx("Integrity")*MAC scheme:* $"KeyGen"()$ and $"MAC"(k, m) -> t$. Verify by recomputing the tag and comparing (so no "un-MAC"). Gives *integrity*, not *confidentiality*. Still needs a shared key.
 
 #definition("MAC security")[
   #libs(
@@ -29,7 +29,7 @@
   )
 ]
 
-Only way to distinguish is a *forgery*: valid tag on a new $(m, t)$. Intuition is guessing a random value:
+#idx("Forgery")Only way to distinguish is a *forgery*: valid tag on a new $(m, t)$. Intuition is guessing a random value:
 
 #libs(
   lib("left")[$r <- {0,1}^lambda$ \ $"Guess"(g)$: return $g == r$],
@@ -37,11 +37,11 @@ Only way to distinguish is a *forgery*: valid tag on a new $(m, t)$. Intuition i
   lib("right")[$"Guess"(g)$: return false],
 )
 
-*Uses:* tamper-proof HTTP cookies (can't change `LOGIN: Bob` with $t = "MAC"(k, "Bob")$ to Charlie), 2FA codes $t = "MAC"(k, "date" || "time")$.
+#idx("Cookies (MAC example)")#idx("2FA codes")*Uses:* tamper-proof HTTP cookies (can't change `LOGIN: Bob` with $t = "MAC"(k, "Bob")$ to Charlie), 2FA codes $t = "MAC"(k, "date" || "time")$.
 
 == MACs from PRFs
 
-#theorem[If $F$ is a secure PRF with $"out" = lambda$, then $"MAC"(k, m) = F(k, m)$ is a secure MAC.]
+#idx("MAC from PRF")#theorem[If $F$ is a secure PRF with $"out" = lambda$, then $"MAC"(k, m) = F(k, m)$ is a secure MAC.]
 
 *Note:* converse is false. $F(k, m) || 0 dots 0$ and $F(k, m) || m$ are secure MACs but not PRFs. A MAC only has to be *unpredictable*, which is weaker than random.
 
@@ -49,7 +49,7 @@ Only way to distinguish is a *forgery*: valid tag on a new $(m, t)$. Intuition i
 
 #attack("ECB-MAC")[Tag each block separately, $(t_1, t_2)$. Then $(t_2, t_1)$ is a valid tag for $(m_2, m_1)$.]
 
-*CBC-MAC:* like CBC encryption with $"IV" = 0$, only output the last block.
+#idx("CBC-MAC")*CBC-MAC:* like CBC encryption with $"IV" = 0$, only output the last block.
 
 #dg(
   spacing: (10mm, 6mm),
@@ -67,11 +67,11 @@ Only way to distinguish is a *forgery*: valid tag on a new $(m, t)$. Intuition i
 
 #theorem[If $F$ is a PRF with $"in" = "out" = lambda$, CBC-MAC is secure for $M = {0,1}^(lambda ell)$ with $ell$ *fixed*.]
 
-#attack("CBC-MAC length extension")[If length can vary, tags on short messages can be extended into a forgery on a longer one. *Fix:* ECBC-MAC encrypts the final value again with a second key.]
+#attack("CBC-MAC length extension")[If length can vary, tags on short messages can be extended into a forgery on a longer one. #idx("ECBC-MAC")*Fix:* ECBC-MAC encrypts the final value again with a second key.]
 
 == Encrypt-then-MAC $=>$ CCA security
 
-CCA is realistic: servers decrypt attacker-supplied data and say whether it parsed (iMessage attack). Libraries $L_"cca-L"$, $L_"cca-R"$ as in Week 4.
+#idx("Encrypt-then-MAC")#idx("CCA security")CCA is realistic: servers decrypt attacker-supplied data and say whether it parsed (iMessage attack). Libraries $L_"cca-L"$, $L_"cca-R"$ as in Week 4.
 
 #dg(
   spacing: (14mm, 6mm),

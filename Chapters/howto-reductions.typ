@@ -6,12 +6,12 @@ Three types of question come up again and again: *break* a scheme, *prove* a sch
 
 == Showing Insecurity (Attacks)
 
-*Recipe:*
+#idx("Distinguisher")#idx("Proof techniques")*Recipe:*
 + Write a poly-time distinguisher $A$ that calls the library's procedures.
 + Compute $Pr[A compose L_"left" = 1]$ and $Pr[A compose L_"right" = 1]$.
 + Show the difference is *non-negligible* (e.g. $1$, $1 slash 2$, $1 - 2^(-lambda)$).
 
-*Example:* any deterministic Enc is not CPA-secure. Pick $m != m'$ of equal length:
+#idx("Deterministic encryption")*Example:* any deterministic Enc is not CPA-secure. Pick $m != m'$ of equal length:
 
 #libs(
   box(stroke: 0.6pt + nord0, inset: 7pt, radius: 2pt)[
@@ -29,7 +29,7 @@ In $L_"cpa-L"$ both are $"Enc"(k, m)$, so the output is always 1. In $L_"cpa-R"$
 
 == Hybrid Proofs ($L_"real" approx L_"ideal"$)
 
-*Idea:* change $L_"real"$ in small steps until it is $L_"ideal"$. Each step is either $equiv$ (same behaviour) or $approx$ (by an assumption or a negligible bad event). Transitivity glues them together:
+#idx("Hybrid proof")#idx("Proof techniques")*Idea:* change $L_"real"$ in small steps until it is $L_"ideal"$. Each step is either $equiv$ (same behaviour) or $approx$ (by an assumption or a negligible bad event). Transitivity glues them together:
 $ L_"real" equiv L_"hyb-1" approx L_"hyb-2" equiv dots approx L_"ideal" $
 
 #align(center, table(
@@ -45,7 +45,7 @@ $ L_"real" equiv L_"hyb-1" approx L_"hyb-2" equiv dots approx L_"ideal" $
   [OTP: $t xor m$ with fresh uniform $t$], $equiv$, [uniform, independent of $m$],
 ))
 
-#note[*Rule for factoring out:* the secret (e.g. key $k$) may *only* be used through the sub-library's interface. If $L'$ also touches $k$ directly, you can't swap.]
+#idx("Factoring out (sub-libraries)")#note[*Rule for factoring out:* the secret (e.g. key $k$) may *only* be used through the sub-library's interface. If $L'$ also touches $k$ directly, you can't swap.]
 
 *Example:* $"Enc"(k, m) = (r, F(k, r) xor m)$ with $r <- {0,1}^lambda$ and $F$ a PRF is CPA\$-secure.
 
@@ -71,7 +71,7 @@ $ L_"real" equiv L_"hyb-1" approx L_"hyb-2" equiv dots approx L_"ideal" $
 
 == Reductions (Contrapositive)
 
-*Goal:* "if $Y$ is hard then $X$ is secure". *Proof:* if $A$ breaks $X$, build $B$ that breaks $Y$.
+#idx("Reduction")#idx("Proof techniques")*Goal:* "if $Y$ is hard then $X$ is secure". *Proof:* if $A$ breaks $X$, build $B$ that breaks $Y$.
 
 #dg(
   spacing: (18mm, 6mm),
@@ -90,7 +90,7 @@ $ L_"real" equiv L_"hyb-1" approx L_"hyb-2" equiv dots approx L_"ideal" $
 
 *Example (Week 8):* DLOG easy $=>$ CDH easy. $B$ gets $(g, A, B)$ from $L_"cdh"$, gives $(g, A)$ to the DLOG solver, gets $a$, and returns $B^a = g^(a b)$.
 
-*Random-oracle trick (Weeks 7 and 9):* $B$ answers $A$'s hash queries itself, so it can *see* every query (e.g. spot $R$ with $R^e = C$) and *program* answers (e.g. $H(R) := k$).
+#idx("Programming the random oracle")*Random-oracle trick (Weeks 7 and 9):* $B$ answers $A$'s hash queries itself, so it can *see* every query (e.g. spot $R$ with $R^e = C$) and *program* answers (e.g. $H(R) := k$).
 
 == Checklist
 

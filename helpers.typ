@@ -9,6 +9,7 @@
 // lib("cca-L", sup: $Sigma$) -> L^Sigma_cca-L
 #let lib(name, sup: none, body) = {
   let title = if sup == none { $L_(#name)$ } else { $L^(#sup)_(#name)$ }
+  if not name.starts-with("hyb") { idx("Libraries", sub: name) }
   box(stack(
     spacing: 2pt,
     align(center, title),
@@ -60,7 +61,7 @@
   fill: rgb("#F6E3E3"),
   stroke: (left: 2pt + rgb("#BF616A")),
   breakable: false,
-)[*Attack: #title.* #body]
+)[#idx("Attacks", sub: title)*Attack: #title.* #body]
 
 // Small "note" callout
 #let note(body) = block(

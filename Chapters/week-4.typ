@@ -4,7 +4,7 @@
 
 == Birthday Bound
 
-Only way to tell a random function from a random permutation: find a *collision*, $"Lookup"(x) = "Lookup"(x')$ with $x != x'$.
+#idx("Collision")Only way to tell a random function from a random permutation: find a *collision*, $"Lookup"(x) = "Lookup"(x')$ with $x != x'$.
 
 #lemma("Birthday bound")[
   For $q$ samples from a set of size $N$:
@@ -23,7 +23,7 @@ Only way to tell a random function from a random permutation: find a *collision*
   gutter: 6pt,
   align: center,
   [
-    *ECB*
+#idx("ECB mode")    *ECB*
     #dg(
       spacing: (7mm, 6mm),
       tnode((0, 0), $m_1$), tnode((1, 0), $m_2$),
@@ -34,7 +34,7 @@ Only way to tell a random function from a random permutation: find a *collision*
     )
   ],
   [
-    *CBC*
+#idx("CBC mode")    *CBC*
     #dg(
       spacing: (7mm, 6mm),
       tnode((0, 0), $"IV"$), tnode((1, 0), $m_1$), tnode((2, 0), $m_2$),
@@ -50,7 +50,7 @@ Only way to tell a random function from a random permutation: find a *collision*
     )
   ],
   [
-    *CTR*
+#idx("CTR mode")    *CTR*
     #dg(
       spacing: (7mm, 6mm),
       tnode((0, 0), $r$), node((1, 0), $F_k (r)$), node((2, 0), $F_k (r+1)$),
@@ -81,13 +81,13 @@ Only way to tell a random function from a random permutation: find a *collision*
 
 == CPA Security for Variable-Length Messages
 
-#libs(
+#idx("CPA security")#libs(
   lib("cpa-L", sup: $Sigma$)[$k <- Sigma".""KeyGen"()$ \ $"CTXT"(m_L, m_R in Sigma"."M)$: \ #ind if $|m_L| != |m_R|$ return $bot$ \ #ind return $Sigma".""Enc"(k, m_L)$],
   $approx$,
   lib("cpa-R", sup: $Sigma$)[$k <- Sigma".""KeyGen"()$ \ $"CTXT"(m_L, m_R in Sigma"."M)$: \ #ind if $|m_L| != |m_R|$ return $bot$ \ #ind return $Sigma".""Enc"(k, m_R)$],
 )
 
-*Note:* without the length check, attacker just picks $|m_L| != |m_R|$. Real-or-random version:
+#idx("CPA\$ security (real-or-random)")*Note:* without the length check, attacker just picks $|m_L| != |m_R|$. Real-or-random version:
 
 #libs(
   lib("cpa$-real", sup: $Sigma$)[$k <- Sigma".""KeyGen"()$ \ $"CTXT"(m in Sigma"."M)$: \ #ind return $Sigma".""Enc"(k, m)$],
@@ -95,20 +95,20 @@ Only way to tell a random function from a random permutation: find a *collision*
   lib("cpa$-rand", sup: $Sigma$)[$"CTXT"(m in Sigma"."M)$: \ #ind $c <- Sigma"."C(|m|)$ \ #ind return $c$],
 )
 
-#note[*Note:* length leaks. In encrypted voice calls, packet lengths can give away words, language and speaker, hence padding. Crypto tells you in which setting it is secure; you have to check you're in it.]
+#idx("Length leakage")#idx("Padding")#note[*Note:* length leaks. In encrypted voice calls, packet lengths can give away words, language and speaker, hence padding. Crypto tells you in which setting it is secure; you have to check you're in it.]
 
 == CTR is CPA\$-Secure (Proof Sketch)
 
-+ $L_"cpa$-real"$ $equiv$ a version that records all counter values used in a set $R$.
++ #idx("CTR mode")$L_"cpa$-real"$ $equiv$ a version that records all counter values used in a set $R$.
 + $approx$ sample $r$ avoiding $"Extend"(R, ell)$, so no counter ever repeats (via $L_"samp-L" approx L_"samp-R"$, i.e. "sample uniformly" vs "sample from ${0,1}^B without R$").
 + $approx$ by PRP–PRF switching plus the PRF definition, replace every $F_k (r+i)$ with a fresh random $t_i$.
 + $equiv$ $t_i xor m_i$ is just a random block (OTP) $equiv L_"cpa$-rand"$.
 
 == Malleability $->$ CCA
 
-#attack("bit flipping")[In CTR, $c_1 xor Delta$ decrypts to $m_1 xor Delta$. So "Transfer 100 DKK to Espresso House" can become something very different. CPA security says nothing about active attackers.]
+#idx("Malleability")#attack("bit flipping")[In CTR, $c_1 xor Delta$ decrypts to $m_1 xor Delta$. So "Transfer 100 DKK to Espresso House" can become something very different. CPA security says nothing about active attackers.]
 
-#libs(
+#idx("CCA security")#libs(
   lib("cca-L", sup: $Sigma$)[$k <- Sigma".""KeyGen"(), S := emptyset$ \ $"CTXT"(m_L, m_R)$: \ #ind if $|m_L| != |m_R|$ return $bot$ \ #ind $c <- Sigma".""Enc"(k, m_L)$ \ #ind $S := S union {c}$; return $c$ \ $"Decrypt"(c in Sigma"."C)$: \ #ind if $c in S$ return $bot$ \ #ind return $Sigma".""Dec"(k, c)$],
   $approx$,
   lib("cca-R", sup: $Sigma$)[$k <- Sigma".""KeyGen"(), S := emptyset$ \ $"CTXT"(m_L, m_R)$: \ #ind if $|m_L| != |m_R|$ return $bot$ \ #ind $c <- Sigma".""Enc"(k, m_R)$ \ #ind $S := S union {c}$; return $c$ \ $"Decrypt"(c in Sigma"."C)$: \ #ind if $c in S$ return $bot$ \ #ind return $Sigma".""Dec"(k, c)$],

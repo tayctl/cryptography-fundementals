@@ -22,3 +22,7 @@
 #include "Chapters/week-11.typ"
 #include "Chapters/week-12.typ"
 #include "Chapters/howto-reductions.typ"
+
+#pagebreak()
+#heading(numbering: none)[Index]
+#make-index()

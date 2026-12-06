@@ -12,7 +12,7 @@
   [Operations], [logic gates], [quantum gates (unitary matrices)],
 ))
 
-Hardware: superconducting circuits, photons, cold atoms, trapped ions, (maybe) topological qubits. Applications: chemistry simulation, maybe optimisation, and *breaking crypto*.
+#idx("Quantum computing")Hardware: superconducting circuits, photons, cold atoms, trapped ions, (maybe) topological qubits. Applications: chemistry simulation, maybe optimisation, and *breaking crypto*.
 
 == What Breaks?
 
@@ -27,14 +27,14 @@ Hardware: superconducting circuits, photons, cold atoms, trapped ions, (maybe) t
   [Elliptic-curve DH (ECDLP)], [code-based, hash-based schemes],
 ))
 
-So basically all public-key crypto in wide use until recently, i.e. every new TLS connection and anything publicly verifiable.
+#idx("Post-quantum cryptography")So basically all public-key crypto in wide use until recently, i.e. every new TLS connection and anything publicly verifiable.
 
 #attack("Shor's algorithm")[Factoring $N = p q$:
   + Pick random $1 < a < N$. If $gcd(a, N) != 1$, found a factor.
   + Find the *period* $r$ of $f(x) = a^x mod N$, i.e. $f(x + r) = f(x)$.
   + If $r$ is even and $a^(r slash 2) != plus.minus 1 mod N$, output $gcd(a^(r slash 2) - 1, N)$.
 
-  Only step 2 is hard classically. *Quantum Fourier transform* samples the period in $O(log ell)$ instead of $O(ell)$. Same idea solves discrete logs.
+  #idx("Quantum Fourier transform")Only step 2 is hard classically. *Quantum Fourier transform* samples the period in $O(log ell)$ instead of $O(ell)$. Same idea solves discrete logs.
 ]
 
 == When Should We Worry?
@@ -60,4 +60,4 @@ $y$: migrations are slow (e.g. WEP $->$ WPA). $x$ depends on the data (GDPR data
 
 #attack("store now, decrypt later")[Record encrypted traffic now, decrypt it once a quantum computer exists. So confidentiality is already at risk.]
 
-*Are we prepared?* NIST has standardised post-quantum schemes, more coming (FIPS 206 / FN-DSA, code-based KEM HQC). Growing share of web traffic already uses post-quantum key exchange, and Signal has post-quantum confidentiality.
+#idx("NIST post-quantum standards")#idx("Post-quantum cryptography")*Are we prepared?* NIST has standardised post-quantum schemes, more coming (FIPS 206 / FN-DSA, code-based KEM HQC). Growing share of web traffic already uses post-quantum key exchange, and Signal has post-quantum confidentiality.

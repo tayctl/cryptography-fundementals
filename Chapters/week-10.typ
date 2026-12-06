@@ -24,9 +24,9 @@
   $(G, dot)$ with an associative operation, a neutral element $e$ and inverses. Examples: $(ZZ_n, +)$ and $(ZZ_p^(ast.basic), times)$.
 ]
 
-DH, DLOG, CDH and DDH work in *any* cyclic group of prime order $q$ where DLOG is hard: $a, b <- ZZ_q$, $A = g^a$, $B = g^b$, $k = g^(a b)$. Libraries as in Week 8 with $ZZ_p^(ast.basic)$ replaced by $G$.
+#idx("Cyclic group")DH, DLOG, CDH and DDH work in *any* cyclic group of prime order $q$ where DLOG is hard: $a, b <- ZZ_q$, $A = g^a$, $B = g^b$, $k = g^(a b)$. Libraries as in Week 8 with $ZZ_p^(ast.basic)$ replaced by $G$.
 
-#note[*Note:* in $ZZ_p^(ast.basic)$ elements need thousands of bits. *Elliptic curves* (NIST curves, Curve25519) give 128-bit security with elements of only $approx 256$ bits.]
+#idx("Elliptic curves")#note[*Note:* in $ZZ_p^(ast.basic)$ elements need thousands of bits. *Elliptic curves* (NIST curves, Curve25519) give 128-bit security with elements of only $approx 256$ bits.]
 
 == Elliptic Curves
 
@@ -50,7 +50,7 @@ DH, DLOG, CDH and DDH work in *any* cyclic group of prime order $q$ where DLOG i
     }
   }),
   [
-    $E : Y^2 = X^3 + a X + b mod p$ ($p != 2, 3$), plus a *point at infinity* $cal(O)$ as identity.
+    #idx("Elliptic curves")#idx("Point at infinity")$E : Y^2 = X^3 + a X + b mod p$ ($p != 2, 3$), plus a *point at infinity* $cal(O)$ as identity.
 
     *Adding $P_1 + P_2$:* draw line through them, slope $lambda = (y_2 - y_1) slash (x_2 - x_1)$. It hits $E$ in a third point, then *reflect* it:
     $ x_3 = lambda^2 - x_1 - x_2, quad y_3 = lambda(x_1 - x_3) - y_1 $
@@ -60,11 +60,11 @@ DH, DLOG, CDH and DDH work in *any* cyclic group of prime order $q$ where DLOG i
   ],
 )
 
-*Scalar multiplication:* $m P = P + dots + P$ ($m$ times). *ECDLP:* given $E(bb(F)_p)$, $P$, $m P$, hard to find $m$.
+#idx("Scalar multiplication")#idx("ECDLP")*Scalar multiplication:* $m P = P + dots + P$ ($m$ times). *ECDLP:* given $E(bb(F)_p)$, $P$, $m P$, hard to find $m$.
 
 == Key Exchange for Messaging: X3DH
 
-Server relays messages, recipient might be offline.
+#idx("X3DH")#idx("Forward security")#idx("Post-compromise security")Server relays messages, recipient might be offline.
 #align(center, table(
   columns: 2,
   stroke: 0.5pt + nord4,
@@ -76,7 +76,7 @@ Server relays messages, recipient might be offline.
 
 *Idea:* authentication needs long-term keys, FS/PCS need short-term keys. So combine several DH runs, $k = H(k_1 || k_2 || dots)$. Leaking one $k_i$ doesn't reveal $k$.
 
-Keys on server: *identity* key $I K$ (once per user), *medium-term* key $M K$ (replaced periodically), *one-time* keys $E K$ (uploaded in batches).
+#idx("Identity key")#idx("One-time prekey")Keys on server: *identity* key $I K$ (once per user), *medium-term* key $M K$ (replaced periodically), *one-time* keys $E K$ (uploaded in batches).
 
 #dg(
   spacing: (40mm, 7mm),

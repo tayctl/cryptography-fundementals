@@ -4,7 +4,7 @@
 
 == Discrete Logarithms
 
-Given $g$ and $h = g^a mod p$, find $a$. *Example* ($p = 17$, $g = 3$):
+#idx("Discrete logarithm (DLOG)")Given $g$ and $h = g^a mod p$, find $a$. *Example* ($p = 17$, $g = 3$):
 
 #align(center, table(
   columns: 10,
@@ -26,7 +26,7 @@ Given $g$ and $h = g^a mod p$, find $a$. *Example* ($p = 17$, $g = 3$):
 
 == Diffie–Hellman Key Exchange
 
-Public: primes $p, q$ with $q | p - 1$, and $g in ZZ_p^(ast.basic)$ of order $q$.
+#idx("Diffie–Hellman key exchange")Public: primes $p, q$ with $q | p - 1$, and $g in ZZ_p^(ast.basic)$ of order $q$.
 
 #protocol(
   "Alice", "Bob",
@@ -39,13 +39,13 @@ Messages can be sent in any order (or at the same time). *Example:* $p = 23, g =
 
 == DH Assumptions
 
-#libs(
+#idx("DDH (decisional Diffie–Hellman)")#libs(
   lib("ddh-real")[$a, b <- ZZ_q$ \ $"GetInstance"()$: \ #ind return $g, g^a, g^b, g^(a b)$],
   $approx$,
   lib("ddh-ideal")[$a, b, c <- ZZ_q$ \ $"GetInstance"()$: \ #ind return $g, g^a, g^b, g^c$],
 )
 
-#libs(
+#idx("CDH (computational Diffie–Hellman)")#libs(
   lib("cdh-real")[$a, b <- ZZ_q$ \ $"GetInstance"()$: return $g, g^a, g^b$ \ $"Test"(h)$: \ #ind return $h == g^(a b) mod p$],
   $approx$,
   lib("cdh-ideal")[$a, b <- ZZ_q$ \ $"GetInstance"()$: return $g, g^a, g^b$ \ $"Test"(h)$: \ #ind return false],
@@ -53,13 +53,13 @@ Messages can be sent in any order (or at the same time). *Example:* $p = 23, g =
 
 Passive security of DH is exactly DDH. Relation:
 $ "DDH hard" => "CDH hard" => "DLOG hard" $
-Proof by reduction (contrapositive):
+#idx("Reduction")Proof by reduction (contrapositive):
 - *DLOG solver $->$ CDH:* get $a$ from $A$, output $B^a = g^(a b)$.
 - *CDH solver $->$ DDH:* compute $g^(a b)$, compare with the fourth element.
 
 == Public-Key Encryption
 
-$"KeyGen"() -> (p k, s k)$, $"Enc"(p k, m)$, $"Dec"(s k, c)$. *Note:* the adversary can encrypt by itself.
+#idx("Public-key encryption (PKE)")$"KeyGen"() -> (p k, s k)$, $"Enc"(p k, m)$, $"Dec"(s k, c)$. *Note:* the adversary can encrypt by itself.
 
 #libs(
   lib("cpa-L", sup: $Sigma$)[$(p k, s k) <- Sigma".""KeyGen"()$ \ $"Getkey"()$: return $p k$ \ $"CTXT"(m_L, m_R)$: \ #ind return $Sigma".""Enc"(p k, m_L)$],
@@ -74,4 +74,4 @@ $"KeyGen"() -> (p k, s k)$, $"Enc"(p k, m)$, $"Dec"(s k, c)$. *Note:* the advers
   *Dec*$(a, (c_0, c_1))$: $h = c_1 dot c_0^(-a)$; output 0 if $h = 1$, else 1.
 ]
 
-#note[*Group refresher:* Lagrange says the order of $g in ZZ_p^(ast.basic)$ divides $p - 1$. For a safe prime $p = 2q + 1$, any $g in.not {1, p-1}$ with $g^q != 1$ is a generator.]
+#idx("Lagrange's theorem")#idx("Safe prime")#idx("Generator")#note[*Group refresher:* Lagrange says the order of $g in ZZ_p^(ast.basic)$ divides $p - 1$. For a safe prime $p = 2q + 1$, any $g in.not {1, p-1}$ with $g^q != 1$ is a generator.]
